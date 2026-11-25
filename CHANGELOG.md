@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Update Rector to version 2.9.2.
+
 ## 4.3.15 - 2026-10-25
 
 - Update `composer.json` to allow `elao/enum` version 3.0.
