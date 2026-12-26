@@ -1986,6 +1986,41 @@ class PdfDocument
     }
 
     /**
+     * Add a tooltip to the current page.
+     *
+     * @param string $text   the tooltip text
+     * @param ?float $x      the abscissa of the upper-left corner or <code>null</code> to use the current abscissa
+     * @param ?float $y      the ordinate of the upper-left corner or <code>null</code> to use the current ordinate
+     * @param ?float $width  the width of the tooltip or <code>null</code>, to compute the text width
+     * @param ?float $height the height of the tooltip or <code>null</code> to use the default line height
+     */
+    public function tooltip(
+        string $text,
+        ?float $x = null,
+        ?float $y = null,
+        ?float $width = null,
+        ?float $height = null
+    ): static {
+        $x ??= $this->x;
+        $y ??= $this->y;
+        $width ??= $this->getStringWidth($text);
+        $height ??= self::LINE_HEIGHT;
+        $rect = PdfRectangle::instance(
+            $this->scale($x),
+            $this->scaleY($y),
+            $this->scale($width),
+            $this->scale($height)
+        );
+        $this->pageAnnotations[$this->page][] = new PdfPageAnnotation(
+            rect: $rect,
+            text: $text,
+            tooltip: true
+        );
+
+        return $this;
+    }
+
+    /**
      * Ensure that this PDF version is equal to or greater than the given version.
      *
      * @param PdfVersion $pdfVersion the minimum version to set
@@ -2488,17 +2523,25 @@ class PdfDocument
         foreach ($this->pageAnnotations[$page] as $pageAnnotation) {
             $this->writer->putNewObj();
             $output = '<<';
-            $output .= PdfWriter::sprintf(
-                '/Type /Annot /Subtype /Text /Rect [%s] /Name %s /Contents %s',
-                $pageAnnotation->formatRectangle(),
-                $pageAnnotation->name,
-                $this->encoder->textString($pageAnnotation->text)
-            );
-            if ($pageAnnotation->isColor()) {
-                $output .= PdfWriter::sprintf('/C [%s]', $pageAnnotation->getColorTag());
-            }
-            if ($pageAnnotation->isTitle()) {
-                $output .= PdfWriter::sprintf('/T %s', $this->encoder->textString($pageAnnotation->title));
+            if ($pageAnnotation->tooltip) {
+                $output .= PdfWriter::sprintf(
+                    '/Type /Annot /Subtype /Square /Rect [%s] /Contents %s /BS <</W 0>>',
+                    $pageAnnotation->formatRectangle(),
+                    $this->encoder->textString($pageAnnotation->text)
+                );
+            } else {
+                $output .= PdfWriter::sprintf(
+                    '/Type /Annot /Subtype /Text /Rect [%s] /Name %s /Contents %s',
+                    $pageAnnotation->formatRectangle(),
+                    $pageAnnotation->name,
+                    $this->encoder->textString($pageAnnotation->text)
+                );
+                if ($pageAnnotation->isColor()) {
+                    $output .= PdfWriter::sprintf('/C [%s]', $pageAnnotation->getColorTag());
+                }
+                if ($pageAnnotation->isTitle()) {
+                    $output .= PdfWriter::sprintf('/T %s', $this->encoder->textString($pageAnnotation->title));
+                }
             }
             $output .= '>>';
             $this->writer->put($output);

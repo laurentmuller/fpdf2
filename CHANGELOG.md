@@ -1,8 +1,10 @@
 # Change log
 
-## Unreleased
+## 4.3.16 - 2026-12-26
 
-- Update Rector to version 2.9.2.
+- **BC Break!**: Require PHP 8.4.
+- Update Rector to version 2.9.7.
+- `PdfDocument`: Add `tooltip()` function.
 
 ## 4.3.15 - 2026-10-25
 

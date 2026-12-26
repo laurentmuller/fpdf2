@@ -38,7 +38,7 @@ readonly class PdfCmykColor implements PdfColorInterface
     {
         return PdfWriter::sprintf(
             '%s(%d,%d,%d,%d)',
-            (new \ReflectionClass(self::class))->getShortName(),
+            new \ReflectionClass(self::class)->getShortName(),
             $this->cyan,
             $this->magenta,
             $this->yellow,

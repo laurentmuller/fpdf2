@@ -64,6 +64,6 @@ final class PdfRoundedRectangleTraitTest extends TestCase
 
     private function createDocument(): PdfDocumentRoundedRectangle
     {
-        return (new PdfDocumentRoundedRectangle())->addPage();
+        return new PdfDocumentRoundedRectangle()->addPage();
     }
 }

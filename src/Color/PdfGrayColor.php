@@ -35,7 +35,7 @@ readonly class PdfGrayColor implements PdfColorInterface
     {
         return PdfWriter::sprintf(
             '%s(%d)',
-            (new \ReflectionClass(self::class))->getShortName(),
+            new \ReflectionClass(self::class)->getShortName(),
             $this->level
         );
     }

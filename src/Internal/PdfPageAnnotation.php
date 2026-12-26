@@ -26,18 +26,20 @@ use fpdf\PdfWriter;
 final class PdfPageAnnotation extends AbstractPdfNumber
 {
     /**
-     * @param PdfRectangle       $rect  the rectangular area of the annotation
-     * @param string             $text  the annotation text
-     * @param ?string            $title the optional annotation title
-     * @param PdfAnnotationName  $name  the annotation name (icon)
-     * @param ?PdfColorInterface $color the optional annotation color or <code>null</code> for default (black)
+     * @param PdfRectangle       $rect    the rectangular area of the annotation
+     * @param string             $text    the annotation text
+     * @param ?string            $title   the optional annotation title
+     * @param PdfAnnotationName  $name    the annotation name (icon)
+     * @param ?PdfColorInterface $color   the optional annotation color or <code>null</code> for default (black)
+     * @param bool               $tooltip true if the annotation is a tooltip
      */
     public function __construct(
         public readonly PdfRectangle $rect,
         public readonly string $text,
         public ?string $title = null,
         public PdfAnnotationName $name = PdfAnnotationName::NOTE,
-        public ?PdfColorInterface $color = null
+        public ?PdfColorInterface $color = null,
+        public bool $tooltip = false
     ) {
     }
 

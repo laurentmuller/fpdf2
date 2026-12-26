@@ -37,7 +37,7 @@ readonly class PdfRgbColor implements PdfColorInterface
     {
         return PdfWriter::sprintf(
             '%s(%d,%d,%d)',
-            (new \ReflectionClass(self::class))->getShortName(),
+            new \ReflectionClass(self::class)->getShortName(),
             $this->red,
             $this->green,
             $this->blue

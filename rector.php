@@ -11,9 +11,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
-use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
-use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
 use Rector\Config\RectorConfig;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
@@ -30,12 +27,6 @@ $paths = [
 $skips = [
     __DIR__ . '/tests/fonts',
     PreferPHPUnitThisCallRector::class,
-    // no space before or after statements
-    NewlineBeforeNewAssignSetRector::class,
-    // don't separate constants
-    NewlineBetweenClassLikeStmtsRector::class,
-    // don't rename exception
-    CatchExceptionNameMatchingTypeRector::class,
     // skip parent constructor for tests
     ParentTestClassConstructorRector::class,
     // skip protected orientation parameter
