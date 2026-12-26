@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Update CI to 8.4.
+
 ## 4.3.16 - 2026-12-26
 
 - **BC Break!**: Require PHP 8.4.
