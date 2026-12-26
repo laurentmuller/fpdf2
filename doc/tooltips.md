@@ -38,6 +38,7 @@ $height = 10;
 
 $doc->setFontSizeInPoint(12);
 $doc->setXY($x, $y);
+
 $doc->cell(
     width: $width,
     height: $height,

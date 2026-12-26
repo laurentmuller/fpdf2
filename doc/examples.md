@@ -17,6 +17,7 @@ Below is a list of examples:
 - [Polygon](polygon.md)
 - [Annotations](annotations.md)
 - [Rounded Rectangle](rounded_rectangle.md)
+- [Tooltips](tooltips.md)
 
 **See also:**
 

@@ -26,7 +26,7 @@ the best requirement constraint for you.
 
 | Branch | PHP Version |
 |--------|-------------|
-| master | 8.3         |
+| master | 8.4         |
 | 3.x    | 8.2         |
 
 ## Basic Usage
