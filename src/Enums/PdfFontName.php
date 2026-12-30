@@ -46,7 +46,7 @@ enum PdfFontName: string
      *
      * @return ?PdfFontName the font name, if found; <code>null</code> otherwise
      */
-    public static function tryFromFamily(string $family): ?PdfFontName
+    public static function tryFromFamily(string $family): ?self
     {
         foreach (self::cases() as $fontName) {
             if (0 === \strcasecmp($family, $fontName->value)) {

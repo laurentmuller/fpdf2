@@ -40,7 +40,7 @@ enum PdfUnit: string
      *
      * @return float the converted value
      */
-    public function convert(float $value, PdfUnit $target): float
+    public function convert(float $value, self $target): float
     {
         if ($this === $target) {
             return $value;

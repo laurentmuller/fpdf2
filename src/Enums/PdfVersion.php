@@ -57,7 +57,7 @@ enum PdfVersion: string implements PdfEnumDefaultInterface
      *
      * @return bool <code>true</code> if this version is smaller; <code>false</code> if equal or greater
      */
-    public function isSmaller(PdfVersion $other): bool
+    public function isSmaller(self $other): bool
     {
         return \version_compare($this->value, $other->value, '<');
     }
@@ -68,7 +68,7 @@ enum PdfVersion: string implements PdfEnumDefaultInterface
      * @param PdfVersion $a the first version to compare
      * @param PdfVersion $b the second version to compare
      */
-    public static function max(PdfVersion $a, PdfVersion $b): PdfVersion
+    public static function max(self $a, self $b): self
     {
         return $a->isSmaller($b) ? $b : $a;
     }

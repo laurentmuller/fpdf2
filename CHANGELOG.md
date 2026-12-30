@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace class names by `self` for enums.
+- Update Rector to version 2.9.8.
 - Update documentation.
 - Update CI to 8.4.
 

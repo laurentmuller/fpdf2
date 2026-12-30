@@ -37,10 +37,10 @@ enum PdfState
     public function isAllowed(self $newState): bool
     {
         $allowed = match ($this) {
-            PdfState::NO_PAGE => [PdfState::NO_PAGE, PdfState::PAGE_STARTED, PdfState::CLOSED],
-            PdfState::PAGE_STARTED => [PdfState::END_PAGE],
-            PdfState::END_PAGE => [PdfState::END_PAGE, PdfState::PAGE_STARTED, PdfState::CLOSED],
-            PdfState::CLOSED => [PdfState::CLOSED],
+            self::NO_PAGE => [self::NO_PAGE, self::PAGE_STARTED, self::CLOSED],
+            self::PAGE_STARTED => [self::END_PAGE],
+            self::END_PAGE => [self::END_PAGE, self::PAGE_STARTED, self::CLOSED],
+            self::CLOSED => [self::CLOSED],
         };
 
         return \in_array($newState, $allowed, true);

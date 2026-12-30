@@ -59,6 +59,4 @@ return RectorConfig::configure()
     ->withSets($sets)
     ->withComposerBased(
         phpunit: true,
-    )->withAttributesSets(
-        phpunit: true,
     );
