@@ -1,6 +1,6 @@
 # Change log
 
-## Unreleased
+## 4.3.17 - 2026-12-31
 
 - Update `phpunit/phpunit` to version `^13.0`.
 - Update examples documentation.
