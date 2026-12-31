@@ -12,7 +12,6 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\PHPUnit\PHPUnit100\Rector\Class_\ParentTestClassConstructorRector;
 use Rector\PHPUnit\Set\PHPUnitSetList;
@@ -29,10 +28,6 @@ $skips = [
     PreferPHPUnitThisCallRector::class,
     // skip parent constructor for tests
     ParentTestClassConstructorRector::class,
-    // skip protected orientation parameter
-    ClassPropertyAssignToConstructorPromotionRector::class => [
-        __DIR__ . '/src/PdfDocument.php',
-    ],
 ];
 
 $sets = [

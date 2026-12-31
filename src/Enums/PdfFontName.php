@@ -48,13 +48,10 @@ enum PdfFontName: string
      */
     public static function tryFromFamily(string $family): ?self
     {
-        foreach (self::cases() as $fontName) {
-            if (0 === \strcasecmp($family, $fontName->value)) {
-                return $fontName;
-            }
-        }
-
-        return null;
+        return \array_find(
+            self::cases(),
+            static fn (self $fontName): bool => 0 === \strcasecmp($family, $fontName->value)
+        );
     }
 
     /**

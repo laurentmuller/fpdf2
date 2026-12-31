@@ -19,11 +19,12 @@ use fpdf\Enums\PdfPageMode;
 use fpdf\Enums\PdfScaling;
 use fpdf\Enums\PdfVersion;
 use fpdf\Interfaces\PdfEnumDefaultInterface;
+use fpdf\Interfaces\PdfVersionProviderInterface;
 
 /**
  * Contains document preferences.
  */
-class PdfViewerPreferences
+class PdfViewerPreferences implements PdfVersionProviderInterface
 {
     private bool $centerWindow = false;
     private PdfDirection $direction;
@@ -103,20 +104,8 @@ class PdfViewerPreferences
         return $output . '>>';
     }
 
-    /**
-     * Gets the page scaling option that shall be selected when a print dialog is displayed for this document.
-     *
-     * The default value is <code>PdfScaling::NONE</code>.
-     */
-    public function getScaling(): PdfScaling
-    {
-        return $this->scaling;
-    }
-
-    /**
-     * Gets the required PDF version.
-     */
-    public function getVersion(): PdfVersion
+    #[\Override]
+    public function getPdfVersion(): PdfVersion
     {
         if ($this->pickTrayByPDFSize || !$this->duplex->isDefault()) {
             return PdfVersion::VERSION_1_7;
@@ -129,6 +118,16 @@ class PdfViewerPreferences
         }
 
         return PdfVersion::getDefault();
+    }
+
+    /**
+     * Gets the page scaling option that shall be selected when a print dialog is displayed for this document.
+     *
+     * The default value is <code>PdfScaling::NONE</code>.
+     */
+    public function getScaling(): PdfScaling
+    {
+        return $this->scaling;
     }
 
     /**

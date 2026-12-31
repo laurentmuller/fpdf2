@@ -15,6 +15,7 @@ namespace fpdf\Enums;
 
 use Elao\Enum\Attribute\EnumCase;
 use fpdf\Interfaces\PdfEnumDefaultInterface;
+use fpdf\Interfaces\PdfVersionProviderInterface;
 use fpdf\Traits\PdfEnumDefaultTrait;
 
 /**
@@ -24,7 +25,7 @@ use fpdf\Traits\PdfEnumDefaultTrait;
  *
  * @implements PdfEnumDefaultInterface<PdfPageMode>
  */
-enum PdfPageMode: string implements PdfEnumDefaultInterface
+enum PdfPageMode: string implements PdfEnumDefaultInterface, PdfVersionProviderInterface
 {
     use PdfEnumDefaultTrait;
 
@@ -55,10 +56,8 @@ enum PdfPageMode: string implements PdfEnumDefaultInterface
     /** The thumbnail image is visible. */
     case USE_THUMBS = 'UseThumbs';
 
-    /**
-     * Gets the required PDF version.
-     */
-    public function getVersion(): PdfVersion
+    #[\Override]
+    public function getPdfVersion(): PdfVersion
     {
         return match ($this) {
             self::USE_OC => PdfVersion::VERSION_1_5,

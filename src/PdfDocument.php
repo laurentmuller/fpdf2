@@ -37,6 +37,7 @@ use fpdf\ImageParsers\PdfPngParser;
 use fpdf\ImageParsers\PdfWebpParser;
 use fpdf\Interfaces\PdfColorInterface;
 use fpdf\Interfaces\PdfImageParserInterface;
+use fpdf\Interfaces\PdfVersionProviderInterface;
 use fpdf\Internal\PdfFont;
 use fpdf\Internal\PdfFontFile;
 use fpdf\Internal\PdfFontParser;
@@ -51,7 +52,7 @@ use fpdf\Internal\PdfPageLink;
 /**
  * Represent a PDF document.
  */
-class PdfDocument
+class PdfDocument implements PdfVersionProviderInterface
 {
     /** The default line height in millimeters. */
     final public const float LINE_HEIGHT = 5.0;
@@ -841,9 +842,7 @@ class PdfDocument
         return $this->pageSize->width;
     }
 
-    /**
-     * Gets the PDF version.
-     */
+    #[\Override]
     public function getPdfVersion(): PdfVersion
     {
         return $this->pdfVersion;
@@ -2566,12 +2565,12 @@ class PdfDocument
 
         if (!$this->layout->isDefault()) {
             $this->writer->putf('/PageLayout /%s', $this->layout);
-            $this->updatePdfVersion($this->layout->getVersion());
+            $this->updatePdfVersion($this->layout->getPdfVersion());
         }
 
         if (!$this->pageMode->isDefault()) {
             $this->writer->putf('/PageMode /%s', $this->pageMode);
-            $this->updatePdfVersion($this->pageMode->getVersion());
+            $this->updatePdfVersion($this->pageMode->getPdfVersion());
         }
 
         if ($this->viewerPreferences->isChanged()) {
@@ -2600,7 +2599,7 @@ class PdfDocument
      */
     protected function putHeader(): void
     {
-        $this->updatePdfVersion($this->viewerPreferences->getVersion());
+        $this->updatePdfVersion($this->viewerPreferences->getPdfVersion());
         $this->writer->put($this->pdfVersion->getOutput());
     }
 

@@ -53,7 +53,7 @@ final class PdfLayoutTest extends TestCase
     #[DataProvider('getVersions')]
     public function testVersion(PdfLayout $layout, PdfVersion $expected): void
     {
-        $actual = $layout->getVersion();
+        $actual = $layout->getPdfVersion();
         self::assertSame($expected, $actual);
     }
 }

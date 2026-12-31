@@ -15,6 +15,7 @@ namespace fpdf\Enums;
 
 use Elao\Enum\Attribute\EnumCase;
 use fpdf\Interfaces\PdfEnumDefaultInterface;
+use fpdf\Interfaces\PdfVersionProviderInterface;
 use fpdf\Traits\PdfEnumDefaultTrait;
 
 /**
@@ -22,7 +23,7 @@ use fpdf\Traits\PdfEnumDefaultTrait;
  *
  * @implements PdfEnumDefaultInterface<PdfLayout>
  */
-enum PdfLayout: string implements PdfEnumDefaultInterface
+enum PdfLayout: string implements PdfEnumDefaultInterface, PdfVersionProviderInterface
 {
     use PdfEnumDefaultTrait;
 
@@ -56,10 +57,8 @@ enum PdfLayout: string implements PdfEnumDefaultInterface
      */
     case TWO_PAGE_RIGHT = 'TwoPageRight';
 
-    /**
-     * Gets the required PDF version.
-     */
-    public function getVersion(): PdfVersion
+    #[\Override]
+    public function getPdfVersion(): PdfVersion
     {
         return match ($this) {
             self::TWO_PAGE_LEFT,

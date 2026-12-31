@@ -51,7 +51,7 @@ final class PdfPageModeTest extends TestCase
     #[DataProvider('getVersions')]
     public function testVersion(PdfPageMode $pageMode, PdfVersion $expected): void
     {
-        $actual = $pageMode->getVersion();
+        $actual = $pageMode->getPdfVersion();
         self::assertSame($expected, $actual);
     }
 }
