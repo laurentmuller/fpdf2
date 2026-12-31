@@ -52,7 +52,7 @@ final class PdfDocPropertiesTest extends AbstractPdfDocTestCase
     public function testAddPageClosed(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('The document is closed.');
+        self::expectExceptionMessageIsOrContains('The document is closed.');
         $doc = $this->createDocument(false, false);
         $doc->close();
         $doc->addPage();
@@ -86,7 +86,7 @@ final class PdfDocPropertiesTest extends AbstractPdfDocTestCase
     public function testCellWithoutFont(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('No font is set.');
+        self::expectExceptionMessageIsOrContains('No font is set.');
         $doc = $this->createDocument(true, false);
         $doc->cell(text: 'fake');
     }
@@ -238,7 +238,7 @@ final class PdfDocPropertiesTest extends AbstractPdfDocTestCase
     public function testLineCountWithoutFont(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('No font is set.');
+        self::expectExceptionMessageIsOrContains('No font is set.');
         $doc = $this->createDocument(false, false);
         $doc->getLinesCount('fake');
     }
@@ -371,7 +371,7 @@ final class PdfDocPropertiesTest extends AbstractPdfDocTestCase
     public function testSetFontInvalid(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Undefined font: "fake".');
+        self::expectExceptionMessageIsOrContains('Undefined font: "fake".');
         $doc = $this->createDocument(false, false);
         $doc->setFont('Fake');
     }

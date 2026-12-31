@@ -49,7 +49,7 @@ final class PdfRoundedRectangleTraitTest extends TestCase
     {
         $document = $this->createDocument();
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('The radius must be positive, 0 given.');
+        self::expectExceptionMessageIsOrContains('The radius must be positive, 0 given.');
         $document->roundedRect(50, 100, 0);
     }
 

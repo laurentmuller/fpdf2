@@ -28,7 +28,7 @@ final class PdfDocImageTest extends AbstractPdfDocTestCase
     public function testEmpty(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Image file name is empty.');
+        self::expectExceptionMessageIsOrContains('Image file name is empty.');
         $doc = $this->createDocument();
         $doc->image('');
     }
@@ -84,7 +84,7 @@ final class PdfDocImageTest extends AbstractPdfDocTestCase
     public function testInvalid(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Unsupported image type: "php".');
+        self::expectExceptionMessageIsOrContains('Unsupported image type: "php".');
         $doc = $this->createDocument();
         $doc->image(__FILE__);
     }

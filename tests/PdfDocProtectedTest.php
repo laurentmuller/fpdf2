@@ -43,7 +43,7 @@ final class PdfDocProtectedTest extends TestCase
     public function testOutClosed(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid call: Document closed.');
+        self::expectExceptionMessageIsOrContains('Invalid call: Document closed.');
         $doc = new class extends PdfDocument {
             public function __construct(
                 PdfOrientation $orientation = PdfOrientation::PORTRAIT,
@@ -61,7 +61,7 @@ final class PdfDocProtectedTest extends TestCase
     public function testOutNoPage(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid call: No page added.');
+        self::expectExceptionMessageIsOrContains('Invalid call: No page added.');
         $doc = new class extends PdfDocument {
             public function __construct(
                 PdfOrientation $orientation = PdfOrientation::PORTRAIT,

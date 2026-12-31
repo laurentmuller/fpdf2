@@ -23,7 +23,7 @@ final class PdfDocOutputTest extends AbstractPdfDocTestCase
     {
         $expected = 'fake';
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Some data has already been output, can not send PDF file.');
+        self::expectExceptionMessageIsOrContains('Some data has already been output, can not send PDF file.');
         $this->expectOutputString($expected);
         $doc = $this->createDocument();
         echo $expected;
@@ -41,7 +41,7 @@ final class PdfDocOutputTest extends AbstractPdfDocTestCase
     public function testOutputFileInvalid(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Unable to create output file: "///doc.pdf".');
+        self::expectExceptionMessageIsOrContains('Unable to create output file: "///doc.pdf".');
         $doc = $this->createDocument();
         @$doc->output(PdfDestination::FILE, '///doc.pdf');
     }
@@ -49,7 +49,7 @@ final class PdfDocOutputTest extends AbstractPdfDocTestCase
     public function testOutputInlineInvalid(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Some data has already been output, can not send PDF file.');
+        self::expectExceptionMessageIsOrContains('Some data has already been output, can not send PDF file.');
         $this->expectOutputString('fake');
         $doc = $this->createDocument();
         echo 'fake';
@@ -84,7 +84,7 @@ final class PdfDocOutputTest extends AbstractPdfDocTestCase
     {
         $doc = new PdfSapiHeadersDocument(false, true);
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Some data has already been output, can not send PDF file (output started at code.php:10).');
+        self::expectExceptionMessageIsOrContains('Some data has already been output, can not send PDF file (output started at code.php:10).');
         $doc->output(PdfDestination::DOWNLOAD);
     }
 

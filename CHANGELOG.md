@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update `phpunit/phpunit` to version `^13.0`.
 - Update examples documentation.
 - Add `PdfVersionProviderInterface` interface.
 - Replace class names by `self` for enums.

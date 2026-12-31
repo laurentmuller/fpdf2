@@ -37,7 +37,7 @@ final class PdfPngImageParserTest extends AbstractPdfImageParserTestCase
     public function testEndOfStream(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Unexpected end of stream.');
+        self::expectExceptionMessageIsOrContains('Unexpected end of stream.');
         $file = 'image_truncate.png';
         $this->parseFile($file);
     }

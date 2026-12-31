@@ -21,7 +21,7 @@ final class PdfEnumDefaultInterfaceTest extends TestCase
     public function testNoDefaultFound(): void
     {
         self::expectException(\LogicException::class);
-        self::expectExceptionMessage('No default value found for "fpdf\Tests\Fixture\PdfInvalidEnumDefault" enumeration.');
+        self::expectExceptionMessageIsOrContains('No default value found for "fpdf\Tests\Fixture\PdfInvalidEnumDefault" enumeration.');
         PdfInvalidEnumDefault::getDefault();
     }
 }

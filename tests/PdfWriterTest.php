@@ -49,7 +49,7 @@ final class PdfWriterTest extends TestCase
     public function testExceptionOutClosed(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid call: Document closed.');
+        self::expectExceptionMessageIsOrContains('Invalid call: Document closed.');
         $this->writer->close();
         $this->writer->out(1, 'fake');
     }
@@ -57,7 +57,7 @@ final class PdfWriterTest extends TestCase
     public function testExceptionOutEndPage(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid call: End page.');
+        self::expectExceptionMessageIsOrContains('Invalid call: End page.');
         $this->writer->beginPage(1);
         $this->writer->endPage();
         $this->writer->out(1, 'fake');
@@ -66,21 +66,21 @@ final class PdfWriterTest extends TestCase
     public function testExceptionOutNoPage(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid call: No page added.');
+        self::expectExceptionMessageIsOrContains('Invalid call: No page added.');
         $this->writer->out(1, 'fake');
     }
 
     public function testExceptionStateNoPageToEndPage(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Unable to move state from "NO_PAGE" to "END_PAGE".');
+        self::expectExceptionMessageIsOrContains('Unable to move state from "NO_PAGE" to "END_PAGE".');
         $this->writer->endPage();
     }
 
     public function testExceptionStatePageStartedToClosed(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Unable to move state from "PAGE_STARTED" to "CLOSED".');
+        self::expectExceptionMessageIsOrContains('Unable to move state from "PAGE_STARTED" to "CLOSED".');
         $this->writer->beginPage(1);
         $this->writer->close();
     }
@@ -88,7 +88,7 @@ final class PdfWriterTest extends TestCase
     public function testExceptionStatePageStartedToPageStarted(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Unable to move state from "PAGE_STARTED" to "PAGE_STARTED".');
+        self::expectExceptionMessageIsOrContains('Unable to move state from "PAGE_STARTED" to "PAGE_STARTED".');
         $this->writer->beginPage(1);
         $this->writer->beginPage(2);
     }

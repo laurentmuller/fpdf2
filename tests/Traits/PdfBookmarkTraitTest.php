@@ -24,7 +24,7 @@ final class PdfBookmarkTraitTest extends TestCase
     public function testLevelInvalidRange(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid bookmark level: 3. Allowed value(s): 0 to 2.');
+        self::expectExceptionMessageIsOrContains('Invalid bookmark level: 3. Allowed value(s): 0 to 2.');
         $doc = $this->createDocument();
         $doc->addBookmark(text: 'Level 0');
         $doc->addBookmark(text: 'Level 1', level: 1);
@@ -34,7 +34,7 @@ final class PdfBookmarkTraitTest extends TestCase
     public function testLevelInvalidSingle(): void
     {
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid bookmark level: 3. Allowed value(s): 0.');
+        self::expectExceptionMessageIsOrContains('Invalid bookmark level: 3. Allowed value(s): 0.');
         $doc = $this->createDocument();
         $doc->addBookmark(text: 'Invalid Level', level: 3);
     }
@@ -43,7 +43,7 @@ final class PdfBookmarkTraitTest extends TestCase
     {
         $level = -1;
         self::expectException(PdfException::class);
-        self::expectExceptionMessage('Invalid bookmark level: -1. Allowed value(s): 0.');
+        self::expectExceptionMessageIsOrContains('Invalid bookmark level: -1. Allowed value(s): 0.');
         $doc = $this->createDocument();
         // @phpstan-ignore argument.type
         $doc->addBookmark(text: 'Negative Level', level: $level);
