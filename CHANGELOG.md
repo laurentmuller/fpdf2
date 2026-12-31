@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update examples documentation.
 - Add `PdfVersionProviderInterface` interface.
 - Replace class names by `self` for enums.
 - Update Rector to version 2.9.8.

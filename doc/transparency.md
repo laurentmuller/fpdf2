@@ -60,8 +60,8 @@ setAlpha(float $alpha, PdfBlendMode $blendMode = PdfBlendMode::NORMAL)
 To use it, create a derived class and use the `PdfTransparencyTrait` trait:
 
 ```php
-use fpdf\Enum\PdfBlendMode;
 use fpdf\PdfDocument;
+use fpdf\Enum\PdfBlendMode;
 use fpdf\Traits\PdfTransparencyTrait;
 
 class PdfTransparencyDocument extends PdfDocument

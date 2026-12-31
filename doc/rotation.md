@@ -21,6 +21,9 @@ To use it, create a derived class and use the `PdfRotationTrait` trait:
 
 ```php
 use fpdf\PdfDocument;
+use fpdf\Enums\PdfRectangleStyle;
+use fpdf\Enums\PdfFontName;
+use fpdf\Enums\PdfTextAlignment;
 use fpdf\Traits\PdfRotationTrait;
 
 class PdfRotationDocument extends PdfDocument

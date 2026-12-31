@@ -35,9 +35,11 @@ annotation(
 
 ```php
 use fpdf\PdfDocument;
-use fpdf\Enums\PdfDestination;
+use fpdf\Color\PdfRgbColor;
+use fpdf\Enums\PdfAnnotationName
 
 $y = 0.0;
+$doc = new PdfDocument();
 $top = $doc->getTopMargin();
 $left = $doc->getLeftMargin() + 5.0;
 $names = PdfAnnotationName::cases();

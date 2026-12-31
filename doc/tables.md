@@ -3,18 +3,17 @@
 This tutorial shows different ways to make tables.
 
 ```php
+use fpdf\PdfBorder;
+use fpdf\PdfDocument;
 use fpdf\Color\PdfGrayColor;
 use fpdf\Color\PdfRgbColor;
 use fpdf\Enums\PdfFontName;
 use fpdf\Enums\PdfFontStyle;
 use fpdf\Enums\PdfMove;
 use fpdf\Enums\PdfTextAlignment;
-use fpdf\PdfBorder;
-use fpdf\PdfDocument;
 
 class PdfCustomDocument extends PdfDocument
 {
-
     // load data
     public function loadData(string $file): array
     {

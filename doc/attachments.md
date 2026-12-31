@@ -24,8 +24,8 @@ addAttachment(string $file, string $name = '', string $description = '')
 To use it, create a derived class and use the `PdfAttachmentTrait` trait:
 
 ```php
-use fpdf\Enums\PdfPageMode;
 use fpdf\PdfDocument;
+use fpdf\Enums\PdfPageMode;
 use fpdf\Traits\PdfAttachmentTrait;
 
 class PdfAttachmentDocument extends PdfDocument

@@ -4,14 +4,14 @@ This example is a variant of the previous one showing how to lay the text across
 multiple columns.
 
 ```php
+use fpdf\PdfBorder;
+use fpdf\PdfDocument;
 use fpdf\Color\PdfGrayColor;
 use fpdf\Color\PdfRgbColor;
 use fpdf\Enums\PdfFontName;
 use fpdf\Enums\PdfFontStyle;
 use fpdf\Enums\PdfMove;
 use fpdf\Enums\PdfTextAlignment;
-use fpdf\PdfBorder;
-use fpdf\PdfDocument;
 
 class PdfCustomDocument extends PdfDocument
 {

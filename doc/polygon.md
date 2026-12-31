@@ -23,6 +23,8 @@ To use it, create a derived class and use the `PdfPolygonTrait` trait:
 
 ```php
 use fpdf\PdfDocument;
+use fpdf\Enums\PdfRectangleStyle;
+use fpdf\PdfColor\PdfRgbColor;
 use fpdf\Traits\PdfPolygonTrait;
 
 class PdfPolygonDocument extends PdfDocument

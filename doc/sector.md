@@ -40,8 +40,8 @@ sector(
 To use it, create a derived class and use the `PdfSectorTrait` trait:
 
 ```php
-use fpdf\Color\PdfRgbColor;
 use fpdf\PdfDocument;
+use fpdf\Color\PdfRgbColor;
 use fpdf\Traits\PdfSectorTrait;
 
 class PdfSectorDocument extends PdfDocument

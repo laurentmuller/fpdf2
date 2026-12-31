@@ -4,14 +4,14 @@ Let's continue with an example, which prints justified paragraphs. It also
 illustrates the use of colors.
 
 ```php
+use fpdf\PdfBorder;
+use fpdf\PdfDocument;
 use fpdf\Color\PdfGrayColor;
 use fpdf\Color\PdfRgbColor;
 use fpdf\Enums\PdfFontName;
 use fpdf\Enums\PdfFontStyle;
 use fpdf\Enums\PdfMove;
 use fpdf\Enums\PdfTextAlignment;
-use fpdf\PdfBorder;
-use fpdf\PdfDocument;
 
 class PdfCustomDocument extends PdfDocument
 {

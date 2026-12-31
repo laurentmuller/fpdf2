@@ -28,18 +28,20 @@ tooltip(
 **Example:**
 
 ```php
+use fpdf\PdfBorder;
 use fpdf\PdfDocument;
-use fpdf\Enums\PdfDestination;
+use fpdf\Enums\PdfTextAlignment;
 
 $x = 20;
 $y = 30;
 $width = 70;
 $height = 10;
 
-$doc->setFontSizeInPoint(12);
-$doc->setXY($x, $y);
+$pdf = new PdfDocument();
+$pdf->setFontSizeInPoint(12);
+$pdf->setXY($x, $y);
 
-$doc->cell(
+$pdf->cell(
     width: $width,
     height: $height,
     text: 'Custom Cell',
@@ -47,7 +49,7 @@ $doc->cell(
     align: PdfTextAlignment::CENTER,
 );
 
-$doc->tooltip(
+$pdf->tooltip(
     text: 'Custom Tooltip',
     x: $x,
     y: $y,
@@ -55,7 +57,7 @@ $doc->tooltip(
     height: $height,
 );
 
-$doc->output();
+$pdf->output();
 ```
 
 **Result:**

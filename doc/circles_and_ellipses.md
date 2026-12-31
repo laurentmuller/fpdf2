@@ -49,9 +49,9 @@ circle(
 To use it, create a derived class and use the `PdfEllipseTrait` trait:
 
 ```php
+use fpdf\PdfDocument;
 use fpdf\Color\PdfRgbColor;
 use fpdf\Enums\PdfRectangleStyle;
-use fpdf\PdfDocument;
 use fpdf\Traits\PdfEllipseTrait;
 
 class PdfEllipseDocument extends PdfDocument

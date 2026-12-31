@@ -3,12 +3,12 @@
 Here's an example with a custom header and footer:
 
 ```php
+use fpdf\PdfBorder;
+use fpdf\PdfDocument;
 use fpdf\Enums\PdfFontName;
 use fpdf\Enums\PdfFontStyle;
 use fpdf\Enums\PdfMove;
 use fpdf\Enums\PdfTextAlignment;
-use fpdf\PdfBorder;
-use fpdf\PdfDocument;
 
 class PdfCustomDocument extends PdfDocument
 {
